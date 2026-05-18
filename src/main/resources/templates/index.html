@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>NCR Nexus</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            /* Imagen de fondo principal */
+            background-image:url('/img/fondo.png');
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .overlay{
+
+            width:100%;
+            height:100vh;
+
+            background:rgba(0,0,0,0.55);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card{
+
+            width:650px;
+
+            text-align:center;
+
+            background:rgba(0,0,0,0.85);
+
+            border:2px solid #00ff66;
+
+            border-radius:25px;
+
+            padding:60px;
+
+            box-shadow:0px 0px 30px #00ff66;
+        }
+
+        h1{
+
+            color:white;
+
+            font-size:70px;
+
+            margin-bottom:20px;
+        }
+
+        p{
+
+            color:#9cffd4;
+
+            font-size:22px;
+
+            margin-bottom:40px;
+        }
+
+        .btn{
+
+            padding:15px 35px;
+
+            margin:10px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#00d84f;
+
+            color:white;
+
+            font-size:20px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#00ff66;
+
+            transform:scale(1.05);
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <div class="card">
+
+            <!-- Nombre principal del sistema -->
+            <h1>NCR Nexus</h1>
+
+            <p>
+                Sistema inteligente de gestión de No Conformidades
+            </p>
+
+            <!-- Botón de inicio de sesión -->
+            <a href="/login">
+
+                <button class="btn">
+                    Iniciar sesión
+                </button>
+
+            </a>
+
+            <!-- Botón para crear usuario -->
+            <a href="/registro">
+
+                <button class="btn">
+                    Crear cuenta
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

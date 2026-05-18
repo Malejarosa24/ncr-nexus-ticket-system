@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Editar ticket</title>
+
+    <meta charset="UTF-8">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+
+            background:#050816;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:40px;
+        }
+
+        .card{
+
+            width:700px;
+
+            background:#0f172a;
+
+            border:2px solid #00ff66;
+
+            border-radius:20px;
+
+            padding:40px;
+
+            box-shadow:0px 0px 25px #00ff66;
+        }
+
+        h1{
+
+            color:#00ff66;
+
+            margin-bottom:30px;
+
+            text-align:center;
+        }
+
+        label{
+
+            color:white;
+
+            display:block;
+
+            margin-top:20px;
+            margin-bottom:8px;
+
+            font-weight:bold;
+        }
+
+        input,
+        textarea,
+        select{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#1e293b;
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        textarea{
+
+            resize:none;
+
+            height:120px;
+        }
+
+        .btn{
+
+            width:100%;
+
+            margin-top:30px;
+
+            background:#00e65c;
+
+            color:white;
+
+            border:none;
+
+            padding:15px;
+
+            border-radius:12px;
+
+            font-size:18px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#00ff66;
+
+            transform:scale(1.03);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Editar ticket</h1>
+
+        <form th:action="@{/actualizarTicket}"
+              th:object="${ticket}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Cliente</label>
+
+            <input type="text"
+                   th:field="*{cliente}">
+
+            <label>Problema</label>
+
+            <select th:field="*{problema}">
+
+                <option value="Teclado defectuoso">
+                    Teclado defectuoso
+                </option>
+
+                <option value="Error de conexión">
+                    Error de conexión
+                </option>
+
+                <option value="Pantalla azul">
+                    Pantalla azul
+                </option>
+
+                <option value="Correo corporativo caído">
+                    Correo corporativo caído
+                </option>
+
+                <option value="Impresora sin conexión">
+                    Impresora sin conexión
+                </option>
+
+            </select>
+
+            <label>Descripción</label>
+
+            <textarea th:field="*{descripcion}"></textarea>
+
+            <label>Prioridad</label>
+
+            <select th:field="*{prioridad}">
+
+                <option value="Baja">Baja</option>
+
+                <option value="Media">Media</option>
+
+                <option value="Alta">Alta</option>
+
+                <option value="Crítica">Crítica</option>
+
+            </select>
+
+            <label>Estado</label>
+
+            <select th:field="*{estado}">
+
+                <option value="Abierto">Abierto</option>
+
+                <option value="En proceso">
+                    En proceso
+                </option>
+
+                <option value="Resuelto">
+                    Resuelto
+                </option>
+
+                <option value="Cerrado">
+                    Cerrado
+                </option>
+
+            </select>
+
+            <button class="btn" type="submit">
+
+                Actualizar ticket
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

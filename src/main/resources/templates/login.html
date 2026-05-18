@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Login NCR Nexus</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:flex-end;
+            align-items:center;
+
+            padding-right:90px;
+
+            /* Fondo principal del sistema */
+            background-image:url('/img/fondo.png');
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .card{
+
+            width:500px;
+
+            background:rgba(0,0,0,0.88);
+
+            border:2px solid #00ff66;
+            border-radius:25px;
+
+            padding:40px;
+
+            box-shadow:0px 0px 30px #00ff66;
+        }
+
+        h1{
+
+            color:white;
+            text-align:center;
+
+            font-size:50px;
+
+            margin-bottom:10px;
+        }
+
+        .subtitulo{
+
+            text-align:center;
+            color:#9cffd4;
+
+            margin-bottom:35px;
+        }
+
+        label{
+
+            color:white;
+
+            display:block;
+
+            margin-top:18px;
+            margin-bottom:8px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#1f1f1f;
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        input:focus{
+
+            outline:none;
+            border:2px solid #00ff66;
+        }
+
+        .btn{
+
+            width:100%;
+
+            margin-top:30px;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#00d84f;
+
+            color:white;
+
+            font-size:20px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#00ff66;
+
+            transform:scale(1.03);
+        }
+
+        .links{
+
+            margin-top:25px;
+
+            text-align:center;
+
+            color:white;
+        }
+
+        .links a{
+
+            color:#00ff66;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+        .links p{
+
+            margin-top:15px;
+        }
+
+        /* Mensaje de error en caso
+           de datos incorrectos */
+        .error{
+
+            margin-top:15px;
+
+            color:#ff4d4d;
+
+            text-align:center;
+
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Título principal -->
+        <h1>NCR Nexus</h1>
+
+        <p class="subtitulo">
+            Inicio de sesión
+        </p>
+
+        <!-- Formulario de login -->
+        <form action="/validarLogin"
+              method="post">
+
+            <label>Correo</label>
+
+            <input type="email"
+                   name="correo"
+                   placeholder="Ingrese correo">
+
+            <label>Contraseña</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Ingrese contraseña">
+
+            <button class="btn" type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <!-- Mensaje de error -->
+        <div class="error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <!-- Enlaces adicionales -->
+        <div class="links">
+
+            <p>
+                <a href="/recuperar">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </p>
+
+            <p>
+                ¿No tienes cuenta?
+            </p>
+
+            <p>
+                <a href="/registro">
+                    Crear cuenta
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

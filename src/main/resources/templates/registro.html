@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Registro NCR Nexus</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:flex-end;
+            align-items:center;
+
+            padding-right:90px;
+
+            /* Fondo principal del sistema */
+            background-image:url('/img/fondo.png');
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .card{
+
+            width:500px;
+
+            background:rgba(0,0,0,0.88);
+
+            border:2px solid #00ff66;
+            border-radius:25px;
+
+            padding:40px;
+
+            box-shadow:0px 0px 30px #00ff66;
+        }
+
+        h1{
+
+            color:white;
+            text-align:center;
+
+            font-size:42px;
+
+            margin-bottom:10px;
+        }
+
+        .subtitulo{
+
+            text-align:center;
+            color:#9cffd4;
+
+            margin-bottom:35px;
+        }
+
+        label{
+
+            color:white;
+
+            display:block;
+
+            margin-top:18px;
+            margin-bottom:8px;
+        }
+
+        input,
+        select{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#1f1f1f;
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        input:focus,
+        select:focus{
+
+            outline:none;
+
+            border:2px solid #00ff66;
+        }
+
+        .btn{
+
+            width:100%;
+
+            margin-top:30px;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#00d84f;
+
+            color:white;
+
+            font-size:20px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#00ff66;
+
+            transform:scale(1.03);
+        }
+
+        .login{
+
+            margin-top:25px;
+
+            text-align:center;
+
+            color:white;
+        }
+
+        .login a{
+
+            color:#00ff66;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Título principal -->
+        <h1>Crear cuenta</h1>
+
+        <p class="subtitulo">
+            Registro de empleados NCR Nexus
+        </p>
+
+        <!-- Formulario de registro -->
+        <form th:action="@{/guardarUsuario}"
+              th:object="${usuario}"
+              method="post">
+
+            <label>Nombre</label>
+
+            <input type="text"
+                   th:field="*{nombre}"
+                   placeholder="Ingrese nombre">
+
+            <label>Correo</label>
+
+            <input type="email"
+                   th:field="*{correo}"
+                   placeholder="Ingrese correo">
+
+            <label>Contraseña</label>
+
+            <input type="password"
+                   th:field="*{password}"
+                   placeholder="Ingrese contraseña">
+
+            <label>Área</label>
+
+            <select th:field="*{area}">
+
+                <option value="Soporte técnico">
+                    Soporte técnico
+                </option>
+
+                <option value="Ventas">
+                    Ventas
+                </option>
+
+                <option value="Atención al cliente">
+                    Atención al cliente
+                </option>
+
+            </select>
+
+            <button class="btn" type="submit">
+                Registrarse
+            </button>
+
+        </form>
+
+        <!-- Enlace para volver al login -->
+        <div class="login">
+
+            ¿Ya tienes cuenta?<br><br>
+
+            <a href="/login">
+                Iniciar sesión
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

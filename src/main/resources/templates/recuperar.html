@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Recuperar contraseña</title>
+
+    <meta charset="UTF-8">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:flex-end;
+            align-items:center;
+
+            padding-right:90px;
+
+            /* Imagen de fondo del sistema */
+            background-image:url('/img/fondo.png');
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .card{
+
+            width:500px;
+
+            background:rgba(0,0,0,0.88);
+
+            border:2px solid #00ff66;
+            border-radius:25px;
+
+            padding:40px;
+
+            box-shadow:0px 0px 30px #00ff66;
+        }
+
+        h1{
+
+            color:#00ff66;
+
+            text-align:center;
+
+            font-size:45px;
+
+            margin-bottom:15px;
+        }
+
+        .subtitulo{
+
+            color:white;
+
+            text-align:center;
+
+            margin-bottom:35px;
+        }
+
+        label{
+
+            color:white;
+
+            display:block;
+
+            margin-top:20px;
+            margin-bottom:8px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#1f1f1f;
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        input:focus{
+
+            outline:none;
+
+            border:2px solid #00ff66;
+        }
+
+        .btn{
+
+            width:100%;
+
+            margin-top:30px;
+
+            padding:15px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#00d84f;
+
+            color:white;
+
+            font-size:20px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#00ff66;
+
+            transform:scale(1.03);
+        }
+
+        .volver{
+
+            margin-top:25px;
+
+            text-align:center;
+        }
+
+        .volver a{
+
+            color:#00ff66;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Título principal -->
+        <h1>Recuperar contraseña</h1>
+
+        <p class="subtitulo">
+            Actualiza tu contraseña NCR Nexus
+        </p>
+
+        <!-- Formulario para actualizar contraseña -->
+        <form action="/actualizarPassword"
+              method="post">
+
+            <label>Correo registrado</label>
+
+            <input type="email"
+                   name="correo"
+                   placeholder="Ingrese correo">
+
+            <label>Nueva contraseña</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Ingrese nueva contraseña">
+
+            <button class="btn" type="submit">
+                Actualizar contraseña
+            </button>
+
+        </form>
+
+        <!-- Botón para volver al login -->
+        <div class="volver">
+
+            <a href="/login">
+                Volver al login
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
